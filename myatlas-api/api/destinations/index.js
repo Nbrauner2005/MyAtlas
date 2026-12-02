@@ -6,7 +6,9 @@ const router = express.Router();
 
 // Get all destinations
 router.get('/', asyncHandler(async (req, res) => {
-    const filter = {};
+    const filter = {
+        userId: req.user.id
+    };
 
     if (req.query.status) {
         filter.status = req.query.status;
@@ -24,7 +26,10 @@ router.get('/', asyncHandler(async (req, res) => {
 
 // Get a destination by ID
 router.get('/:id', asyncHandler(async (req, res) => {
-    const destination = await Destination.findById(req.params.id);
+    const destination = await Destination.findOne({
+        _id: req.params.id,
+        userId: req.user.id
+    })
 
     if (!destination) {
         return res.status(404).json({
@@ -37,14 +42,20 @@ router.get('/:id', asyncHandler(async (req, res) => {
 
 // Create a new destination
 router.post('/', asyncHandler(async (req, res) => {
-    const destination = await Destination.create(req.body);
+    const destination = await Destination.create({
+        ...req.body,
+        userId: req.user.id
+    });
 
     res.status(201).json(destination);
 }));
 
 // Update an existing destination
 router.put('/:id', asyncHandler(async (req, res) => {
-    const destination = await Destination.findById(req.params.id);
+    const destination = await Destination.findOne({
+        _id: req.params.id,
+        userId: req.user.id
+    })
 
     if (!destination) {
         return res.status(404).json({
@@ -71,9 +82,10 @@ router.put('/:id', asyncHandler(async (req, res) => {
 
 // Delete an existing destination
 router.delete('/:id', asyncHandler(async (req, res) => {
-    const destination = await Destination.findByIdAndDelete(
-        req.params.id
-    );
+    const destination = await Destination.findByIdAndDelete({
+        _id: req.params.id,
+        userId: req.user.id
+    })
 
     if (!destination) {
         return res.status(404).json({

@@ -3,6 +3,8 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import connectDB from './db/index.js';
 import destinationsRouter from './api/destinations/index.js';
+import usersRouter from './api/users/index.js';
+import authenticate from './authenticate/index.js';
 
 dotenv.config();
 connectDB();
@@ -13,7 +15,8 @@ const port = process.env.PORT || 8080;
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use('/api/destinations', destinationsRouter);
+app.use('/api/destinations', authenticate, destinationsRouter);
+app.use('/api/users', usersRouter);
 
 // Welcome endpoint
 app.get('/', (req, res) => {
