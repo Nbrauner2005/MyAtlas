@@ -1,0 +1,89 @@
+import express from 'express';
+import Destination from './destinationModel.js';
+import asyncHandler from 'express-async-handler';
+
+const router = express.Router();
+
+// Get all destinations
+router.get('/', asyncHandler(async (req, res) => {
+    const filter = {};
+
+    if (req.query.status) {
+        filter.status = req.query.status;
+    }
+
+    if (req.query.country) {
+        filter.country = req.query.country;
+    }
+
+    const destinations = await Destination.find(filter)
+    .sort({ createdAt: -1 });
+
+    res.status(200).json(destinations);
+}));
+
+// Get a destination by ID
+router.get('/:id', asyncHandler(async (req, res) => {
+    const destination = await Destination.findById(req.params.id);
+
+    if (!destination) {
+        return res.status(404).json({
+            message: 'Destination not found'
+        });
+    }
+
+    res.status(200).json(destination);
+}));
+
+// Create a new destination
+router.post('/', asyncHandler(async (req, res) => {
+    const destination = await Destination.create(req.body);
+
+    res.status(201).json(destination);
+}));
+
+// Update an existing destination
+router.put('/:id', asyncHandler(async (req, res) => {
+    const destination = await Destination.findById(req.params.id);
+
+    if (!destination) {
+        return res.status(404).json({
+            message: 'Destination not found'
+        });
+    }
+
+    const allowedFields = [
+        'name', 'country', 'description',
+        'activities', 'status', 'dateArrived',
+        'dateLeft', 'rating', 'imageUrl'
+    ];
+
+    allowedFields.forEach(field => {
+        if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+            destination[field] = req.body[field];
+        }
+    });
+
+    await destination.save();
+
+    res.status(200).json(destination);
+}));
+
+// Delete an existing destination
+router.delete('/:id', asyncHandler(async (req, res) => {
+    const destination = await Destination.findByIdAndDelete(
+        req.params.id
+    );
+
+    if (!destination) {
+        return res.status(404).json({
+            message: 'Destination not found'
+        });
+    }
+
+    res.status(200).json({
+        message: 'Destination successfully deleted'
+    });
+}));
+
+export default router;
