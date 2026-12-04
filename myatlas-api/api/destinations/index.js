@@ -1,6 +1,7 @@
 import express from 'express';
 import Destination from './destinationModel.js';
 import asyncHandler from 'express-async-handler';
+import User from '../users/userModel.js';
 
 const router = express.Router();
 
@@ -92,6 +93,18 @@ router.delete('/:id', asyncHandler(async (req, res) => {
             message: 'Destination not found'
         });
     }
+
+    // Remove associated favourite references
+await User.updateOne(
+    { _id: req.user.id },
+    {
+        $pull: {
+            favourites: {
+                destinationId: req.params.id
+            }
+        }
+    }
+);
 
     res.status(200).json({
         message: 'Destination successfully deleted'

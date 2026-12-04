@@ -5,6 +5,7 @@ import connectDB from './db/index.js';
 import destinationsRouter from './api/destinations/index.js';
 import usersRouter from './api/users/index.js';
 import authenticate from './authenticate/index.js';
+import favouritesRouter from './api/favourites/index.js';
 
 dotenv.config();
 connectDB();
@@ -17,6 +18,7 @@ app.use(cors());
 app.use(express.json());
 app.use('/api/destinations', authenticate, destinationsRouter);
 app.use('/api/users', usersRouter);
+app.use('/api/favourites', authenticate, favouritesRouter);
 
 // Welcome endpoint
 app.get('/', (req, res) => {

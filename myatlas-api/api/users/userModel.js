@@ -3,6 +3,29 @@ import bcrypt from 'bcrypt';
 
 const Schema = mongoose.Schema;
 
+const FavouriteSchema = new mongoose.Schema({
+    destinationId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Destination',
+        required: true
+    },
+    notes: {
+        type: String,
+        trim: true,
+        maxlength: 500,
+        default: ''
+    },
+    priority: {
+        type: String,
+        enum: ['low', 'medium', 'high'],
+        default: 'medium'
+    },
+    addedAt: {
+        type: Date,
+        default: Date.now
+    }
+});
+
 const UserSchema = new Schema({
     username: {
         type: String,
@@ -17,7 +40,11 @@ const UserSchema = new Schema({
         required: true,
         minlength: 8,
         select: false
-    }
+    },
+    favourites: {
+        type: [FavouriteSchema],
+        default: []
+    },
 }, {
     timestamps: true
 });
