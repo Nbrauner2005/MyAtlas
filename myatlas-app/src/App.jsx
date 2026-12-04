@@ -5,6 +5,8 @@ import PagePlaceholder from './components/PagePlaceholder';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProtectedRoute from './components/ProtectedRoute';
+import DestinationsPage from './pages/DestinationsPage';
+import AddDestinationPage from './pages/AddDestinationPage';
 function App() {
     return (
         <Routes>
@@ -15,13 +17,8 @@ function App() {
                 <Route index element={<DashboardPage />} />
 
                 <Route
-                    path="destinations"
-                    element={
-                        <PagePlaceholder
-                            title="My Destinations"
-                            description="Explore and manage your personal travel collection."
-                        />
-                    }
+                     path="destinations"
+                     element={<DestinationsPage />}
                 />
 
                 <Route
@@ -62,6 +59,11 @@ function App() {
                             description="Keep your favourite destinations in one place."
                         />
                     }
+                />
+
+                <Route
+                     path="destinations/add"
+                     element={<AddDestinationPage />}
                 />
             </Route>
 
