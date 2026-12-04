@@ -13,6 +13,8 @@ import {
 import PlaceIcon from '@mui/icons-material/Place';
 import PublicIcon from '@mui/icons-material/Public';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { Link } from 'react-router-dom';
+import FavouriteButton from './FavouriteButton';
 
 const statusConfig = {
     visited: { label: 'Visited', color: 'success' },
@@ -117,14 +119,25 @@ function DestinationCard({ destination }) {
                 )}
             </CardContent>
 
-            <CardActions sx={{ px: 2, pb: 2 }}>
-                <Button
-                    size="small"
-                    endIcon={<ArrowForwardIcon />}
-                >
-                    View details
-                </Button>
-            </CardActions>
+           <CardActions sx={{
+                 px: 2,
+                 pb: 2,
+                  justifyContent: 'space-between'
+              }}>
+            <Button
+             size="small"
+             endIcon={<ArrowForwardIcon />}
+             component={Link}
+            to={`/destinations/${destination._id}`}
+        >
+           View details
+        </Button>
+
+      <FavouriteButton
+        destinationId={destination._id}
+        iconOnly
+    />
+</CardActions>
         </Card>
     );
 }
