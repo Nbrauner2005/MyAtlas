@@ -3,7 +3,6 @@ import {
     Typography,
     Button,
     Card,
-    CardMedia,
     Chip,
     Rating,
     Divider,
@@ -20,7 +19,6 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteOutlineIcon from '@mui/icons-material/Delete';
 import FavouriteButton from '../components/FavouriteButton';
 import PlaceIcon from '@mui/icons-material/Place';
-import PublicIcon from '@mui/icons-material/Public';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircle';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -29,6 +27,7 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../hooks/useAuth';
 import { deleteDestination } from '../api/destinations-api';
+import DestinationImage from '../components/DestinationImageTemp';
 
 const statusConfig = {
     visited: { label: 'Visited', color: 'success' },
@@ -119,29 +118,13 @@ const deleteMutation = useMutation({
 
             {/* Destination image */}
             <Card sx={{ mb: 4, overflow: 'hidden' }}>
-                {destination.imageUrl ? (
-                    <CardMedia
-                        component="img"
-                        height="320"
-                        image={destination.imageUrl}
-                        alt={destination.name}
-                        sx={{ objectFit: 'cover' }}
-                    />
-                ) : (
-                    <Box sx={{
-                        height: 320,
-                        bgcolor: '#CCFBF1',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                    }}>
-                        <PublicIcon sx={{
-                            fontSize: 110,
-                            color: 'primary.main'
-                        }} />
-                    </Box>
-                )}
-
+                <DestinationImage
+                  imageUrl={destination.imageUrl}
+                  name={destination.name}
+                  height={320}
+                  lazy={false}
+                />
+                 
                 {/* Destination heading */}
                 <Box sx={{ p: 4 }}>
                     <Box sx={{

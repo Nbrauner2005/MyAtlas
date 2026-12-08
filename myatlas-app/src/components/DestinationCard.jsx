@@ -2,7 +2,6 @@ import {
     Box,
     Card,
     CardContent,
-    CardMedia,
     CardActions,
     Typography,
     Chip,
@@ -11,10 +10,10 @@ import {
 } from '@mui/material';
 
 import PlaceIcon from '@mui/icons-material/Place';
-import PublicIcon from '@mui/icons-material/Public';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Link } from 'react-router-dom';
 import FavouriteButton from './FavouriteButton';
+import DestinationImage from './DestinationImageTemp.jsx';
 
 const statusConfig = {
     visited: { label: 'Visited', color: 'success' },
@@ -37,29 +36,12 @@ function DestinationCard({ destination }) {
                 transform: 'translateY(-4px)'
             }
         }}>
-            {destination.imageUrl ? (
-                <CardMedia
-                    component="img"
-                    height="190"
-                    image={destination.imageUrl}
-                    alt={destination.name}
-                    sx={{ objectFit: 'cover' }}
-                />
-            ) : (
-                <Box sx={{
-                    height: 190,
-                    bgcolor: '#CCFBF1',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                }}>
-                    <PublicIcon sx={{
-                        fontSize: 64,
-                        color: 'primary.main'
-                    }} />
-                </Box>
-            )}
-
+            <DestinationImage
+               imageUrl={destination.imageUrl}
+               name={destination.name}
+               height={190}
+            />
+            
             <CardContent sx={{ flexGrow: 1 }}>
                 <Box sx={{
                     display: 'flex',

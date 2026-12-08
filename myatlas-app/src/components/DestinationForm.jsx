@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
     Box,
@@ -9,6 +10,7 @@ import {
     Alert,
     Card
 } from '@mui/material';
+import DestinationImage from './DestinationImageTemp.jsx';
 
 function DestinationForm({
     initialValues = {},
@@ -237,15 +239,55 @@ function DestinationForm({
                     Destination photo
                 </Typography>
 
+                {/* Image URL field */}
                 <TextField
                     label="Image URL"
                     name="imageUrl"
                     value={form.imageUrl}
                     onChange={handleChange}
-                    helperText="Optional: enter a direct image URL."
+                    placeholder="https://example.com/image.jpg"
+                    helperText="Optional: paste a direct image URL rather than a website address."
                     fullWidth
                 />
 
+                {/* Live image preview */}
+                {form.imageUrl.trim() && (
+                    <Box>
+                        <Typography
+                            variant="subtitle2"
+                            color="secondary"
+                            sx={{ mb: 1 }}
+                        >
+                            Image preview
+                        </Typography>
+
+                        <Box sx={{
+                            borderRadius: 2,
+                            overflow: 'hidden',
+                            border: '1px solid #E2E8F0'
+                        }}>
+                            <DestinationImage
+                                key={form.imageUrl.trim()}
+                                imageUrl={form.imageUrl.trim()}
+                                name={form.name || 'Destination preview'}
+                                height={240}
+                                lazy={false}
+                            />
+                        </Box>
+
+                        <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            sx={{ display: 'block', mt: 1 }}
+                        >
+                            If the photograph does not appear,
+                            check that the URL links directly
+                            to an image.
+                        </Typography>
+                    </Box>
+                )}
+
+                {/* Form actions */}
                 <Box sx={{
                     display: 'flex',
                     justifyContent: 'flex-end',
