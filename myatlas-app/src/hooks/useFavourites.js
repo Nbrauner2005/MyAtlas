@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { FavouritesContext } from '../contexts/FavouritesContext';
+import { FavouritesContext } from '../contexts/favouritesContextDefinition';
 
 export function useFavourites() {
     const context = useContext(FavouritesContext);

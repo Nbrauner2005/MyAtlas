@@ -1,4 +1,4 @@
-import { createContext } from 'react';
+
 import {
     useQuery,
     useMutation,
@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-query';
 
 import { useAuth } from '../hooks/useAuth';
+import { FavouritesContext } from './favouritesContextDefinition';
 
 import {
     getFavourites,
@@ -13,8 +14,6 @@ import {
     updateFavourite,
     deleteFavourite
 } from '../api/favourites-api';
-
-export const FavouritesContext = createContext(null);
 
 export function FavouritesProvider({ children }) {
     const { token, username } = useAuth();

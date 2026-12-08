@@ -1,8 +1,8 @@
-import { createContext, useState } from 'react';
+
+import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { login, register } from '../api/auth-api';
-
-export const AuthContext = createContext(null);
+import { AuthContext } from './authContextDefinition';
 
 export function AuthProvider({ children }) {
     const [token, setToken] = useState(
